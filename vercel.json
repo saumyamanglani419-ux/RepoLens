@@ -3,7 +3,25 @@
   "services": {
     "client": {
       "root": "client",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/login",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/register",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/app",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/app/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     },
     "server": {
       "root": "server",
@@ -15,34 +33,6 @@
       "source": "/api/(.*)",
       "destination": {
         "service": "server"
-      }
-    },
-    {
-      "source": "/login",
-      "destination": {
-        "service": "client",
-        "path": "/index.html"
-      }
-    },
-    {
-      "source": "/register",
-      "destination": {
-        "service": "client",
-        "path": "/index.html"
-      }
-    },
-    {
-      "source": "/app",
-      "destination": {
-        "service": "client",
-        "path": "/index.html"
-      }
-    },
-    {
-      "source": "/app/(.*)",
-      "destination": {
-        "service": "client",
-        "path": "/index.html"
       }
     },
     {
