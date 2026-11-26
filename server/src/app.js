@@ -74,3 +74,25 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+const vercelApp = createApp();
+let databaseConnection;
+
+export default async function handler(req, res) {
+  try {
+    databaseConnection ??= mongoose.connect(env.mongoUri, {
+      serverSelectionTimeoutMS: 10_000,
+    }).catch((error) => {
+      databaseConnection = undefined;
+      throw error;
+    });
+    await databaseConnection;
+  } catch (error) {
+    console.error('[db] MongoDB connection failed:', error.name);
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: { message: 'Database unavailable', code: 'DATABASE_UNAVAILABLE' } }));
+    return;
+  }
+
+  return vercelApp(req, res);
+}
